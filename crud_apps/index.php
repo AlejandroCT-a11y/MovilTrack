@@ -30,11 +30,13 @@ $aplicaciones = $consulta->fetchAll();
         <br><br>
 
         <label>Clasificación:</label><br>
+
         <select name="categoria" required>
             <option value="">Seleccionar</option>
             <option value="Productiva">Productiva</option>
             <option value="No productiva">No productiva</option>
         </select>
+
         <br><br>
 
         <button type="submit">Registrar aplicación</button>
@@ -50,6 +52,7 @@ $aplicaciones = $consulta->fetchAll();
     <h2>Aplicaciones registradas</h2>
 
     <table border="1" cellpadding="10">
+
         <tr>
             <th>ID</th>
             <th>Nombre</th>
@@ -59,17 +62,36 @@ $aplicaciones = $consulta->fetchAll();
         </tr>
 
         <?php foreach ($aplicaciones as $app): ?>
+
         <tr>
             <td><?= $app["id_aplicacion"] ?></td>
+
             <td><?= htmlspecialchars($app["nombre"]) ?></td>
+
             <td><?= htmlspecialchars($app["descripcion"] ?? "") ?></td>
+
             <td><?= htmlspecialchars($app["categoria"]) ?></td>
+
             <td>
+
                 <a href="editar.php?id=<?= $app["id_aplicacion"] ?>">
                     Editar
                 </a>
+
+                <form action="eliminar.php" method="POST"
+                      style="display:inline;"
+                      onsubmit="return confirm('¿Deseas eliminar esta aplicación?');">
+
+                    <input type="hidden" name="id"
+                           value="<?= $app["id_aplicacion"] ?>">
+
+                    <button type="submit">Eliminar</button>
+
+                </form>
+
             </td>
         </tr>
+
         <?php endforeach; ?>
 
     </table>
