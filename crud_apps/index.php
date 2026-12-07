@@ -22,13 +22,11 @@ $aplicaciones = $consulta->fetchAll();
     <form action="registrar.php" method="POST">
 
         <label>Nombre:</label><br>
-        <input type="text" name="nombre"
-               maxlength="100" required>
+        <input type="text" name="nombre" maxlength="100" required>
         <br><br>
 
         <label>Descripción:</label><br>
-        <textarea name="descripcion"
-                  maxlength="255"></textarea>
+        <textarea name="descripcion" maxlength="255"></textarea>
         <br><br>
 
         <label>Clasificación:</label><br>
@@ -57,6 +55,7 @@ $aplicaciones = $consulta->fetchAll();
             <th>Nombre</th>
             <th>Descripción</th>
             <th>Clasificación</th>
+            <th>Acciones</th>
         </tr>
 
         <?php foreach ($aplicaciones as $app): ?>
@@ -65,6 +64,11 @@ $aplicaciones = $consulta->fetchAll();
             <td><?= htmlspecialchars($app["nombre"]) ?></td>
             <td><?= htmlspecialchars($app["descripcion"] ?? "") ?></td>
             <td><?= htmlspecialchars($app["categoria"]) ?></td>
+            <td>
+                <a href="editar.php?id=<?= $app["id_aplicacion"] ?>">
+                    Editar
+                </a>
+            </td>
         </tr>
         <?php endforeach; ?>
 
