@@ -1,0 +1,74 @@
+<?php
+require_once "conexion.php";
+
+$consulta = $conexion->query(
+    "SELECT * FROM aplicaciones ORDER BY id_aplicacion DESC"
+);
+
+$aplicaciones = $consulta->fetchAll();
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>MovilTrack - Aplicaciones</title>
+</head>
+<body>
+
+    <h1>MovilTrack</h1>
+    <h2>Registrar aplicación</h2>
+
+    <form action="registrar.php" method="POST">
+
+        <label>Nombre:</label><br>
+        <input type="text" name="nombre"
+               maxlength="100" required>
+        <br><br>
+
+        <label>Descripción:</label><br>
+        <textarea name="descripcion"
+                  maxlength="255"></textarea>
+        <br><br>
+
+        <label>Clasificación:</label><br>
+        <select name="categoria" required>
+            <option value="">Seleccionar</option>
+            <option value="Productiva">Productiva</option>
+            <option value="No productiva">No productiva</option>
+        </select>
+        <br><br>
+
+        <button type="submit">Registrar aplicación</button>
+
+    </form>
+
+    <?php if (isset($_GET["mensaje"])): ?>
+        <p><?= htmlspecialchars($_GET["mensaje"]) ?></p>
+    <?php endif; ?>
+
+    <hr>
+
+    <h2>Aplicaciones registradas</h2>
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Clasificación</th>
+        </tr>
+
+        <?php foreach ($aplicaciones as $app): ?>
+        <tr>
+            <td><?= $app["id_aplicacion"] ?></td>
+            <td><?= htmlspecialchars($app["nombre"]) ?></td>
+            <td><?= htmlspecialchars($app["descripcion"] ?? "") ?></td>
+            <td><?= htmlspecialchars($app["categoria"]) ?></td>
+        </tr>
+        <?php endforeach; ?>
+
+    </table>
+
+</body>
+</html>
