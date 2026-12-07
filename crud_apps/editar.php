@@ -60,16 +60,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Editar aplicación</title>
+    <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 
     <h1>MovilTrack</h1>
+
     <h2>Editar aplicación</h2>
 
     <form method="POST">
 
         <label>Nombre:</label><br>
+
         <input type="text" name="nombre"
                value="<?= htmlspecialchars($app["nombre"]) ?>"
                maxlength="100" required>
@@ -77,6 +81,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <br><br>
 
         <label>Descripción:</label><br>
+
         <textarea name="descripcion" maxlength="255"><?= htmlspecialchars($app["descripcion"] ?? "") ?></textarea>
 
         <br><br>
@@ -101,7 +106,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         <button type="submit">Guardar cambios</button>
 
-        <a href="index.php">Regresar</a>
+        <a class="editar" href="index.php">Regresar</a>
 
     </form>
 
