@@ -8,22 +8,21 @@ session_start();
 <head>
     <meta charset="UTF-8">
     <title>Dashboard - Encuesta móvil</title>
-    <link rel="stylesheet" href="../css/dashboard.css">
+   <link rel="stylesheet" href="diseño.css">
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
 <header>
+    <header class="encabezado">
+    <button id="btnMenu">☰</button>
     <h1>Encuesta sobre dispositivos móviles</h1>
-    <p>Panel de administración</p>
-</header>
+    <span>Administrador</span>
 
-<nav>
-    <a href="dashboard.php">Inicio</a>
-    <a href="reportes.php">Reportes</a>
-    <a href="reporte_productivas.php">Apps productivas</a>
-    <a href="reporte_no_productivas.php">Apps no productivas</a>
-    <a href="reporte_edades.php">Reportes por edades</a>
-</nav>
+</header>
+<?php include 'menu.php'; ?>
+
+
 
 <main class="contenido">
 
@@ -81,7 +80,7 @@ session_start();
 </footer>
 
 <script src="js/menu.js"></script>
-<script src="js/graficas.js"></script>
+<script src="graficas.js"></script>
 
 </body>
 </html>
