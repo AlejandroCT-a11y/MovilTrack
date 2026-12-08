@@ -1,0 +1,87 @@
+
+:root {
+    --fondo: #fbf7f7;
+    --tarjetas: #f8f6f6;
+    --texto: #ffffff;
+    --gris: #cccccc;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+}
+
+.encabezado {
+    background: var(--tarjetas);
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.encabezado h1 {
+    font-size: 22px;
+}
+
+.encabezado span {
+    margin-left: auto;
+}
+
+#btnMenu {
+    background: none;
+    color: rgb(0, 0, 0);
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.barra-lateral {
+    background: var(--tarjetas);
+    padding: 15px;
+}
+
+.barra-lateral nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.barra-lateral a {
+    color: rgb(6, 5, 5);
+    text-decoration: none;
+    padding: 10px;
+}
+
+.barra-lateral a:hover,
+.barra-lateral a.activo {
+    background: #444444;
+    border-radius: 5px;
+}
+
+.contenido {
+    padding: 20px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.tarjeta {
+    background: var(--tarjetas);
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.tarjeta h3 {
+    font-size: 16px;
+    color: var(--gris);
+}
