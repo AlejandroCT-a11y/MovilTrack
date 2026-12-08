@@ -1,0 +1,65 @@
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #1e293b;
+    background: linear-gradient(135deg, #0f172a, #312e81);
+    line-height: 1.5;
+}
+header {
+    max-width: 850px;
+    margin: auto;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: white;
+}
+h1 { margin: 0; font-size: 26px; }
+h2 { margin-top: 0; }
+nav { display: flex; gap: 8px; }
+nav a { color: white; padding: 10px; text-decoration: none; border-radius: 6px; }
+nav a:hover, nav a[aria-current="page"] { background: #4f46e5; }
+main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+}
+fieldset { border: 0; padding: 0; margin-top: 25px; min-width: 0; }
+legend, label { font-weight: bold; }
+legend { font-size: 20px; }
+.aplicacion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    align-items: center;
+    gap: 20px;
+    padding: 15px 0;
+    border-bottom: 1px solid #cbd5e1;
+    overflow-wrap: anywhere;
+}
+.aplicacion div label { display: block; }
+input, button { font: inherit; }
+input[type="number"] { width: 150px; max-width: 100%; padding: 9px; border: 1px solid #64748b; border-radius: 6px; }
+input[type="checkbox"] { width: 18px; height: 18px; accent-color: #4f46e5; }
+input:disabled { background: #e2e8f0; }
+button { padding: 11px 20px; border: 0; border-radius: 6px; color: white; background: #4f46e5; cursor: pointer; }
+button:hover { background: #3730a3; }
+button:disabled { opacity: 0.65; cursor: wait; }
+a:focus-visible, input:focus-visible, button:focus-visible, #mensaje-js:focus { outline: 3px solid #818cf8; outline-offset: 3px; }
+.error { color: #b91c1c; }
+.exito { color: #166534; background: #f0fdf4; padding: 12px; }
+footer { padding: 15px; color: #c7d2fe; text-align: center; }
+#boton-menu { display: none; }
+@media (max-width: 640px) {
+    header { flex-wrap: wrap; }
+    main { margin: 0 12px; padding: 20px; }
+    nav { width: 100%; flex-direction: column; }
+    .con-js #boton-menu { display: block; }
+    .con-js #menu:not(.abierto) { display: none; }
+    .aplicacion { grid-template-columns: 1fr; gap: 10px; }
+    #boton-enviar { width: 100%; }
+}
