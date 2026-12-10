@@ -7,22 +7,20 @@ session_start();
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Encuesta móvil</title>
-   <link rel="stylesheet" href="diseño.css">
-   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="diseños.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 
-<header>
-    <header class="encabezado">
+<header class="encabezado">
     <button id="btnMenu">☰</button>
     <h1>Encuesta sobre dispositivos móviles</h1>
     <span>Administrador</span>
-
 </header>
+
 <?php include 'menu.php'; ?>
-
-
 
 <main class="contenido">
 
@@ -76,7 +74,7 @@ session_start();
 </main>
 
 <footer>
-    <p>MovilTrack © 2026 | Proyecto de Programación</p>
+    <p>MovilTrack  | Proyecto Final de German</p>
 </footer>
 
 <script src="js/menu.js"></script>
@@ -84,3 +82,4 @@ session_start();
 
 </body>
 </html>
+

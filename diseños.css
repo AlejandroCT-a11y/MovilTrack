@@ -1,7 +1,6 @@
-
 :root {
-    --fondo: #fbf7f7;
-    --tarjetas: #f8f6f6;
+    --fondo: #000000;
+    --tarjetas: #222222;
     --texto: #ffffff;
     --gris: #cccccc;
 }
@@ -17,8 +16,9 @@ body {
     color: var(--texto);
 }
 
+
 .encabezado {
-    background: var(--tarjetas);
+    background: #111111;
     padding: 15px;
     display: flex;
     align-items: center;
@@ -33,16 +33,18 @@ body {
     margin-left: auto;
 }
 
+
 #btnMenu {
     background: none;
-    color: rgb(0, 0, 0);
+    color: white;
     border: none;
     font-size: 25px;
     cursor: pointer;
 }
 
+
 .barra-lateral {
-    background: var(--tarjetas);
+    background: #191919;
     padding: 15px;
 }
 
@@ -53,20 +55,23 @@ body {
 }
 
 .barra-lateral a {
-    color: rgb(6, 5, 5);
+    color: white;
     text-decoration: none;
     padding: 10px;
 }
 
 .barra-lateral a:hover,
 .barra-lateral a.activo {
+    color: white;
     background: #444444;
     border-radius: 5px;
 }
 
+
 .contenido {
     padding: 20px;
 }
+
 
 .tarjetas {
     display: grid;
@@ -90,6 +95,7 @@ body {
     font-size: 28px;
 }
 
+
 .graficas {
     display: grid;
     gap: 20px;
@@ -107,15 +113,19 @@ body {
     max-height: 300px;
 }
 
+
 footer {
+    background: #111111;
     text-align: center;
     padding: 20px;
-    color: var(--gris);
+    color: white;
 }
+
 
 body.menu-cerrado .barra-lateral {
     display: none;
 }
+
 
 @media (max-width: 768px) {
     .tarjetas {
@@ -134,36 +144,10 @@ body.menu-cerrado .barra-lateral {
         display: block;
     }
 }
-body {
-    background: black;
-    color: white;
+.barra-lateral a {
+    color: white !important;
 }
 
-.encabezado {
-    background: #111111;
-}
-
-.barra-lateral {
-    background: #191919;
-}
-
-.contenido h2 {
-    color: white;
-}
-
-.tarjeta {
-    background: #222222;
-    color: white;
-    box-shadow: none;
-}
-
-.grafica {
-    background: #222222;
-    color: white;
-    box-shadow: none;
-}
-
-footer {
-    background: #111111;
-    color: white;
+#btnMenu {
+    color: white !important;
 }
