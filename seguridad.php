@@ -15,8 +15,8 @@ if (session_status() === PHP_SESSION_NONE) {
 
 function verificarSesion() {
     if (!isset($_SESSION["id_usuario"])) {
-        http_response_code(401);
-        exit("Debes iniciar sesión.");
+        header("Location: login.php");
+        exit;
     }
 }
 
