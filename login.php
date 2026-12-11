@@ -1,4 +1,3 @@
-
 <?php
 
 require_once "seguridad.php";
@@ -80,6 +79,12 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <?php if ($_SESSION["rol"] === "administrador"): ?>
 
             <p>Has ingresado como administrador.</p>
+
+            <p>
+                <a href="admins.php">
+                    Entrar al panel de administrador
+                </a>
+            </p>
 
         <?php else: ?>
 
